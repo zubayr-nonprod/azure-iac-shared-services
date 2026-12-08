@@ -24,13 +24,13 @@ variable "kubernetes_version" {
 variable "system_vm_size" {
   description = "VM size for the single on-demand system node. System pools need >= 2 vCPU / 4 GB and AKS does not support B-series here."
   type        = string
-  default     = "Standard_D2as_v5"
+  default     = "Standard_B2als_v2"
 }
 
 variable "spot_vm_size" {
   description = "VM size for the spot user node pool that runs Backstage."
   type        = string
-  default     = "Standard_D2as_v5"
+  default     = "Standard_B2als_v2"
 }
 
 variable "spot_min_count" {
@@ -42,7 +42,7 @@ variable "spot_min_count" {
 variable "spot_max_count" {
   description = "Maximum spot nodes."
   type        = number
-  default     = 2
+  default     = 1
 }
 
 variable "os_disk_size_gb" {
