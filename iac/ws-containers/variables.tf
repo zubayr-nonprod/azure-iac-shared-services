@@ -24,7 +24,13 @@ variable "kubernetes_version" {
 variable "system_vm_size" {
   description = "VM size for the single on-demand system node. System pools need >= 2 vCPU / 4 GB and AKS does not support B-series here."
   type        = string
-  default     = "Standard_B2als_v2"
+  default     = "Standard_D2als_v6"
+}
+
+variable "enable_spot_pool" {
+  description = "Whether to enable the spot user node pool."
+  type        = bool
+  default     = false
 }
 
 variable "spot_vm_size" {
