@@ -47,6 +47,10 @@ resource "azurerm_kubernetes_cluster" "this" {
     load_balancer_sku   = "standard"
   }
 
+  node_provisioning_profile {
+    mode = "Manual"
+  }
+
   dynamic "api_server_access_profile" {
     for_each = length(var.authorized_ip_ranges) > 0 ? [1] : []
     content {
