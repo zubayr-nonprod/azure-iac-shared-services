@@ -3,7 +3,7 @@
 
 resource "azurerm_kubernetes_cluster" "this" {
   name                = "aks-${var.name_prefix}-${local.environment}"
-  location            = data.azurerm_resource_group.this.location
+  location            = "westeurope"
   resource_group_name = data.azurerm_resource_group.this.name
   dns_prefix          = var.name_prefix
   kubernetes_version  = var.kubernetes_version
