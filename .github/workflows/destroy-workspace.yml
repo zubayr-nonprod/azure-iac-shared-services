@@ -1,0 +1,32 @@
+name: 'Destroy Terraform Workspace'
+run-name: "${{ inputs.apply_destroy && 'Destroy' || 'Preview destroy' }} iac/ws-${{ inputs.workspace_name }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      workspace_name:
+        description: 'Workspace name without the ws- prefix (e.g. networking)'
+        required: true
+        type: string
+      apply_destroy:
+        description: 'Destroy all resources in this workspace. Leave unchecked to preview.'
+        type: boolean
+        default: false
+      confirmation:
+        description: 'To destroy, type the exact path (e.g. iac/ws-networking). Leave blank for preview.'
+        type: string
+        required: false
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  destroy:
+    uses: zubayr-nonprod/iac-shared-workflows/.github/workflows/tf-azure-template.yml@main
+    with:
+      environment: production-azure
+      working_directory: iac/ws-${{ inputs.workspace_name }}
+      is_destroy: true
+      is_apply: ${{ inputs.apply_destroy }}
+      destroy_confirmation: ${{ inputs.confirmation }}
