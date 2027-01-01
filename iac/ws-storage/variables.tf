@@ -21,7 +21,7 @@ variable "postgresql_version" {
 variable "postgresql_sku" {
   description = "PostgreSQL Flexible Server SKU."
   type        = string
-  default     = "B_Standard_B1ms"
+  default     = "B_Standard_B2ms"
 }
 
 variable "postgresql_storage_mb" {
